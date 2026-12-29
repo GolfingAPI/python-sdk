@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "golfingapi"
+dynamic = ["version"]
+description = "Official Python client for the Golfing API: golf results, leaderboards, hole by hole scorecards, shot by shot data, strokes gained, golfers, majors and courses."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "Golfing API" }]
+keywords = [
+    "golf", "golf api", "golf data", "golf results", "golf leaderboard", "golf statistics", "strokes gained",
+    "shot by shot", "scorecards", "pga tour", "lpga", "majors", "world golf ranking", "tee times", "golf courses",
+    "sports data", "sports analytics", "sports api", "sdk", "asyncio",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Framework :: AsyncIO",
+    "Topic :: Games/Entertainment",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = ["httpx>=0.26,<1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pytest-asyncio>=0.21", "mypy>=1.8"]
+
+[project.urls]
+Homepage = "https://golfingapi.com"
+Documentation = "https://golfingapi.com/documentation"
+Source = "https://github.com/GolfingAPI/python-sdk"
+Issues = "https://github.com/GolfingAPI/python-sdk/issues"
+Changelog = "https://github.com/GolfingAPI/python-sdk/blob/main/CHANGELOG.md"
+Support = "https://golfingapi.com/support"
+
+[tool.hatch.version]
+path = "src/golfingapi/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/golfingapi"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/golfingapi", "tests", "examples", "README.md", "LICENSE", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.mypy]
+strict = true
+files = ["src/golfingapi"]
