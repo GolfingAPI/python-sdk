@@ -191,7 +191,10 @@ for row in golf.records.wins(from_season=2010, field="men").items(max=10):
 ### Keep a copy current
 
 ```python
-for change in golf.database.changes("2026-12-23T06:00:00Z").items():
+from datetime import datetime, timedelta, timezone
+
+since = datetime.now(timezone.utc) - timedelta(hours=6)
+for change in golf.database.changes(since).items():
     print(change["at"], change["kind"], change["what"], change["event"]["name"])
 ```
 
