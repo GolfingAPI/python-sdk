@@ -50,7 +50,7 @@ How deep an event goes differs. `depth` on each one says whether it has rounds, 
 ## Install
 
 ```bash
-pip install git+https://github.com/GolfingAPI/python-sdk
+pip install golfingapi
 ```
 
 Python 3.9 or newer. The only dependency is [httpx](https://www.python-httpx.org).
